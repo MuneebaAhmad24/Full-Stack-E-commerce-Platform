@@ -1,0 +1,36 @@
+# Visual Studio
+.vs/
+bin/
+obj/
+
+# User files
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# IIS Express
+applicationhost.config
+
+# Logs
+*.log
+
+# NuGet packages
+packages/
+*.nupkg
+
+# SQL Server
+*.mdf
+*.ldf
+*.ndf
+
+# Publish
+publish/
+*.publishsettings
+
+# Build results
+[Dd]ebug/
+[Rr]elease/
+
+# Sensitive config 
+appsettings.Development.json

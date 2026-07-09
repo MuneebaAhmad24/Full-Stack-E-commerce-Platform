@@ -1,0 +1,113 @@
+﻿@model ClothingStore.Models.ViewModels.ProductCreateEditViewModel
+@{
+    ViewBag.Title = "Edit Product";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    .card {
+        background-color: white;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        max-width: 600px;
+        margin: 30px auto;
+    }
+
+    h2 {
+        color: #ff69b4;
+        text-align: center;
+        font-weight: 600;
+        margin-bottom: 20px;
+    }
+
+    .form-control {
+        border-radius: 8px;
+        border: 1px solid #ffb6c1;
+        padding: 10px;
+        margin-bottom: 15px;
+        width: 100%;
+    }
+
+    .btn {
+        border-radius: 8px;
+        padding: 12px 24px;
+        font-size: 16px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+        margin: 5px;
+    }
+
+    .btn-pink {
+        background-color: #ff69b4;
+        color: white;
+    }
+
+        .btn-pink:hover {
+            background-color: #ff89c3;
+        }
+
+    .btn-secondary {
+        background-color: #f2f2f2;
+        color: #333;
+    }
+
+        .btn-secondary:hover {
+            background-color: #ddd;
+        }
+</style>
+
+<div class="card">
+    <h2>Edit Product</h2>
+
+    @using (Html.BeginForm("EditProduct", "Manager", new { id = Model.ProductID }, FormMethod.Post, new { enctype = "multipart/form-data" }))
+
+
+
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.ProductID)
+
+        <div>
+            @Html.LabelFor(m => m.Name)
+            @Html.TextBoxFor(m => m.Name, new { @class = "form-control" })
+        </div>
+
+        <div>
+            @Html.LabelFor(m => m.Description)
+            @Html.TextAreaFor(m => m.Description, new { @class = "form-control", rows = 3 })
+        </div>
+
+        <div>
+            @Html.LabelFor(m => m.Price)
+            @Html.TextBoxFor(m => m.Price, new { @class = "form-control", type = "number", step = "0.01" })
+        </div>
+
+        <div>
+            @Html.LabelFor(m => m.StockQuantity)
+            @Html.TextBoxFor(m => m.StockQuantity, new { @class = "form-control", type = "number" })
+        </div>
+
+        <div>
+            @Html.LabelFor(m => m.ImageUrl)
+            @Html.TextBoxFor(m => m.ImageUrl, new { @class = "form-control" })
+        </div>
+
+        <div>
+            @Html.LabelFor(m => m.IsAvailable)
+            @Html.CheckBoxFor(m => m.IsAvailable)
+        </div>
+
+        <div style="text-align:center; margin-top:15px;">
+            <button type="submit" class="btn btn-pink">Update Product</button>
+            <a href="@Url.Action("Dashboard", "Manager")" class="btn btn-secondary">Cancel</a>
+        </div>
+    }
+</div>

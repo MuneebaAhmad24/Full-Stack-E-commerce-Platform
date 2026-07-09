@@ -1,0 +1,163 @@
+﻿@model IEnumerable<ClothingStore.Models.ViewModels.ProductViewModel>
+
+@{
+    ViewBag.Title = "Our Products";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        color: #ff69b4;
+        text-align: center;
+        margin: 25px 0;
+        font-weight: 600;
+    }
+
+    .section {
+        background-color: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        max-width: 95%;
+    }
+
+    .product-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin-bottom: 25px;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .product-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    .product-img {
+        position: relative;
+        width: 100%;
+        height: 300px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #f8f8f8;
+    }
+
+        .product-img img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+        }
+
+    .product-caption {
+        text-align: center;
+        padding: 15px;
+    }
+
+    .product-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        text-decoration: none;
+    }
+
+        .product-name:hover {
+            color: #ff69b4;
+        }
+
+    .price {
+        font-size: 16px;
+        font-weight: 700;
+        color: #ff69b4;
+        margin: 10px 0;
+    }
+
+    .btn-cart {
+        background: linear-gradient(135deg, #ff80ab, #ff69b4);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+        .btn-cart:hover {
+            background: linear-gradient(135deg, #ff69b4, #ff4081);
+        }
+
+    .new-badge {
+        position: absolute;
+        top: 10px;
+        left: 10px;
+        background-color: #ff69b4;
+        color: white;
+        font-size: 12px;
+        padding: 5px 10px;
+        border-radius: 30px;
+        font-weight: 600;
+    }
+
+    .no-products {
+        text-align: center;
+        padding: 50px;
+        color: #666;
+        font-size: 18px;
+    }
+</style>
+
+<h2>Our Products</h2>
+
+<div class="section">
+    @if (Model != null && Model.Any())
+    {
+        <div class="row g-4">
+            @foreach (var product in Model)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img">
+                            <img src="@Url.Content(product.ImageUrl ?? "~/Content/img/categori/product1.jpeg")" alt="@product.Name" />
+                        </div>
+                        <div class="product-caption">
+                            <a href="@Url.Action("Details", "Products", new { id = product.ProductID })" class="product-name">
+                                @product.Name
+                            </a>
+                            <div class="price">Rs.@product.Price.ToString("F2")</div>
+
+
+                            @using (Html.BeginForm("AddToCart", "Cart", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                @Html.Hidden("ProductID", product.ProductID)
+                                @Html.Hidden("Quantity", 1)
+
+                                <button type="submit" class="btn-cart">
+                                    <i class="fas fa-shopping-cart"></i> Add to Cart
+                                </button>
+                            }
+                        </div>
+                    </div>
+
+                </div>
+             
+            }
+        </div>
+    }
+    else
+    {
+        <div class="no-products">
+            <p>No products available.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn-cart">Go to Home</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,438 @@
+﻿@inherits System.Web.Mvc.WebViewPage
+@using System.Web.Mvc
+@using System.Web.Mvc.Html
+@using System.Web.Routing
+@using System.Web.Optimization
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="x-ua-compatible" content="ie=edge" />
+    <title>@ViewBag.Title - Clothing Store</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="shortcut icon" href="~/Content/img/favicon.ico" type="image/x-icon" />
+
+    <!-- CSS Files -->
+    <link rel="stylesheet" href="~/Content/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="~/Content/css/owl.carousel.min.css" />
+    <link rel="stylesheet" href="~/Content/css/flaticon.css" />
+    <link rel="stylesheet" href="~/Content/css/slicknav.css" />
+    <link rel="stylesheet" href="~/Content/css/animate.min.css" />
+    <link rel="stylesheet" href="~/Content/css/magnific-popup.css" />
+    <link rel="stylesheet" href="~/Content/css/fontawesome-all.min.css" />
+    <link rel="stylesheet" href="~/Content/css/themify-icons.css" />
+    <link rel="stylesheet" href="~/Content/css/slick.css" />
+    <link rel="stylesheet" href="~/Content/css/nice-select.css" />
+    <link rel="stylesheet" href="~/Content/css/style.css" />
+    @RenderSection("styles", required: false)
+
+    <style>
+        .auth-btn {
+            display: inline-block;
+            padding: 8px 20px;
+            font-size: 14px;
+            border-radius: 25px;
+            font-weight: 500;
+            min-width: 110px;
+            text-align: center;
+            background-color: #ff3368;
+            color: #fff;
+            border: none;
+            transition: all 0.2s ease;
+        }
+
+            .auth-btn:hover {
+                background-color: #e6295d;
+                color: #fff;
+            }
+
+        .logout-btn {
+            padding: 6px 16px;
+            font-size: 13px;
+            min-width: 90px;
+        }
+
+        /* Search Box */
+        .search-form input[type="text"] {
+            border-radius: 50px;
+            padding: 8px 20px;
+            border: 1px solid #ccc;
+            outline: none;
+            width: 200px;
+            transition: all 0.18s ease;
+        }
+
+            .search-form input[type="text"]:focus {
+                border-color: #ff3368;
+                box-shadow: 0 0 5px rgba(255, 51, 104, 0.2);
+            }
+
+        .search-form button {
+            border-radius: 50%;
+            border: none;
+            background-color: #ff3368;
+            color: #fff;
+            padding: 8px 12px;
+            margin-left: -40px;
+            cursor: pointer;
+            transition: all 0.18s ease;
+        }
+
+            .search-form button:hover {
+                background-color: #e6295d;
+            }
+
+        /* Cart Icon */
+        .shopping-card a {
+            color: #ff3368;
+            font-size: 22px;
+            position: relative;
+        }
+
+        .shopping-card .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            background: #ff3368;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 500;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* Navigation submenu - hidden by default, show on hover */
+        #navigation .submenu {
+            display: none;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(8px);
+            transition: all 0.18s ease;
+            position: absolute;
+            background: white;
+            padding: 8px 0;
+            border-radius: 6px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            z-index: 999;
+            min-width: 200px;
+        }
+
+        #navigation li:hover > .submenu {
+            display: block;
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0);
+        }
+        /* ensure submenu items spacing */
+        #navigation .submenu li {
+            display: block;
+            padding: 6px 16px;
+            white-space: nowrap;
+        }
+
+            #navigation .submenu li a {
+                color: #333;
+                display: block;
+            }
+
+        /* Admin button styling (Edit/Add etc.) */
+        .admin-btn {
+            background-color: #ff3368;
+            color: #fff !important;
+            border: none;
+            border-radius: 25px;
+            padding: 6px 14px;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.18s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+            .admin-btn:hover {
+                background-color: #e6295d;
+                color: #fff !important;
+                transform: translateY(-2px);
+            }
+
+        /* Delete override  */
+        .btn-danger {
+            background-color: #ff3368 !important;
+            border: none !important;
+            color: #fff !important;
+            border-radius: 25px;
+            transition: all 0.18s ease;
+        }
+
+            .btn-danger:hover {
+                background-color: #e02c57 !important;
+                color: #fff !important;
+                transform: translateY(-2px);
+            }
+
+        /* Footer readability  */
+        .footer-area {
+            background-color: #fff5f8 !important;
+            color: #333 !important;
+        }
+
+            .footer-area h4 {
+                color: #ff3368 !important;
+            }
+
+            .footer-area a {
+                color: #ff3368 !important;
+                transition: all 0.18s ease;
+            }
+
+                .footer-area a:hover {
+                    color: #e6295d !important;
+                    text-decoration: underline;
+                }
+    </style>
+</head>
+
+<body>
+    <!-- Preloader -->
+    <div id="preloader-active">
+        <div class="preloader d-flex align-items-center justify-content-center">
+            <div class="preloader-inner position-relative">
+                <div class="preloader-circle"></div>
+                <div class="preloader-img pere-text">
+                    <img src="~/Content/img/logo/logo.png" alt="Logo">
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-bottom header-sticky">
+            <div class="container-fluid">
+                <div class="row align-items-center">
+
+                    <!-- Logo -->
+                    <div class="col-xl-2 col-lg-2 col-md-3 col-6">
+                        <div class="logo">
+                            <a href="@Url.Action("Index","Home")">
+                                <img src="~/Content/img/logo/logo.png" alt="Clothing Store">
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="col-xl-6 col-lg-6 d-none d-lg-block">
+                        <nav class="main-menu">
+                            <ul id="navigation">
+                                <li><a href="@Url.Action("Index","Home")">Home</a></li>
+                                <li><a href="@Url.Action("About","Home")">About</a></li>
+                                <li><a href="@Url.Action("Index","Products")">Products</a></li>
+
+                                @* Admin *@
+                                @if (User.Identity.IsAuthenticated && User.IsInRole("Admin"))
+                                {
+                                    <li>
+                                        <a href="@Url.Action("Dashboard","Admin")">Admin Dashboard</a>
+                                    </li>
+                                }
+                                @* Manager *@
+                                else if (User.Identity.IsAuthenticated && User.IsInRole("Manager"))
+                                {
+                                    <li>
+                                        <a href="@Url.Action("Dashboard","Manager")">Manager Dashboard</a>
+                                    </li>
+                                }
+                                @* Customer / Guest *@
+                                else
+                                {
+                                    <li>
+                                        <a href="#">Pages</a>
+                                        <ul class="submenu">
+                                            @if (User.Identity.IsAuthenticated && User.IsInRole("Customer"))
+                                            {
+                                                <li><a href="@Url.Action("Index","Cart")">Shopping Cart</a></li>
+                                                <li><a href="@Url.Action("Checkout","Orders")">Checkout</a></li>
+                                                <li><a href="@Url.Action("Confirmation","Orders")">Order Confirmation</a></li>
+                                                <li><a href="@Url.Action("Account","Account")">My Dashboard</a></li>
+                                            }
+                                            else
+                                            {
+                                                <li><a href="@Url.Action("Register","Account")">Shopping Cart</a></li>
+                                                <li><a href="@Url.Action("Register","Account")">Checkout</a></li>
+                                                <li><a href="@Url.Action("Register","Account")">Order Confirmation</a></li>
+                                            }
+                                        </ul>
+                                    </li>
+                                }
+                                @if (!User.Identity.IsAuthenticated)
+                                {
+                                    <li>
+                                        <a href="@Url.Action("Login","Account")">
+                                            Sign In
+                                        </a>
+                                    </li>
+
+                                    <li>
+                                        <a href="@Url.Action("Register","Account")">
+                                            Sign Up
+                                        </a>
+                                    </li>
+                                }
+                                else
+                                {
+                                    <li>
+                                        @using (Html.BeginForm("LogOff", "Account", FormMethod.Post, new { id = "logoutForm" }))
+                                        {
+                                            @Html.AntiForgeryToken()
+
+                                            <a href="javascript:document.getElementById('logoutForm').submit()">
+                                                Logout
+                                            </a>
+                                        }
+                                    </li>
+                                }
+
+                                <li><a href="@Url.Action("Contact","Home")">Contact</a></li>
+                            </ul>
+                        </nav>
+                    </div>
+
+                    <!-- Right side -->
+                    <div class="col-xl-4 col-lg-4 d-none d-lg-flex align-items-center justify-content-end">
+
+                        @if (User != null && User.IsInRole("Customer"))
+                        {
+                            <form action="@Url.Action("Index","Products")" method="get" class="search-form d-flex align-items-center mr-3">
+                                <input type="text" name="searchString" placeholder="Search products" />
+                                <button type="submit"><i class="fas fa-search"></i></button>
+                            </form>
+                        }
+
+                        <div class="mr-3">
+                            <a href="@Url.Action("Index","Cart")" style="color:#ff3368; font-size:20px;">
+                                <i class="fas fa-shopping-cart"></i>
+                            </a>
+                        </div>
+
+                        <div>
+                            @if (User == null || !User.Identity.IsAuthenticated)
+                            {
+                                <a href="@Url.Action("Register","Account")" class="auth-btn">Sign Up</a>
+                                <a href="@Url.Action("Login","Account")" class="auth-btn ml-2">Sign In</a>
+                            }
+                            else
+                            {
+                                using (Html.BeginForm("LogOff", "Account", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="auth-btn logout-btn">Log Out</button>
+                                }
+                            }
+                        </div>
+
+                    </div>
+
+                    <div class="col-12 d-block d-lg-none">
+                        <div class="mobile_menu"></div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </header>
+
+
+
+    @RenderBody()
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-area footer-padding">
+            <div class="container">
+                <div class="row d-flex justify-content-between">
+                    <!-- Logo + About -->
+                    <div class="col-xl-3 col-lg-3 col-md-5 col-sm-6">
+                        <div class="footer-logo mb-30">
+                            <a href="@Url.Action("Index","Home")">
+                                <img src="~/Content/img/logo/logo2_footer.png" alt="Clothing Store">
+                            </a>
+                        </div>
+                        <p>Welcome to our clothing store, where fashion meets comfort and style. We provide high-quality clothing to make you look and feel great.</p>
+                    </div>
+
+                    <!-- Quick Links -->
+                    <div class="col-xl-2 col-lg-3 col-md-3 col-sm-5">
+                        <h4>Quick Links</h4>
+                        <ul>
+                            <li><a href="@Url.Action("About","Home")">About</a></li>
+                            <li><a href="@Url.Action("Index","Cart")">Shopping Cart</a></li>
+                            <li><a href="@Url.Action("Index","Products")">Products</a></li>
+                            <li><a href="@Url.Action("Contact","Home")">Contact Us</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Categories -->
+                    <div class="col-xl-3 col-lg-3 col-md-4 col-sm-7">
+                        <h4>Categories</h4>
+                        <ul>
+                            <li><a href="@Url.Action("Index","Products")">All Products</a></li>
+                            <li><a href="@Url.Action("Index","Products")">New Arrivals</a></li>
+                            <li><a href="@Url.Action("Index","Products")">Featured</a></li>
+                            <li><a href="@Url.Action("Index","Products")">Best Sellers</a></li>
+                        </ul>
+                    </div>
+
+                    <!-- Support -->
+                    <div class="col-xl-3 col-lg-3 col-md-5 col-sm-7">
+                        <h4>Support</h4>
+                        <ul>
+                            <li><a href="#">FAQs</a></li>
+                            <li><a href="#">Terms & Conditions</a></li>
+                            <li><a href="#">Privacy Policy</a></li>
+                            <li><a href="#">Shipping Info</a></li>
+                            <li><a href="#">Returns & Exchanges</a></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Footer Bottom -->
+                <div class="row mt-4">
+                    <div class="col-md-7">
+                        <p>
+                            &copy;
+                            <script>document.write(new Date().getFullYear());</script> Clothing Store. All rights reserved.
+                        </p>
+                    </div>
+                    <div class="col-md-5 text-md-right">
+                        <div class="footer-social">
+                            <a href="#"><i class="fab fa-twitter"></i></a>
+                            <a href="#"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#"><i class="fab fa-instagram"></i></a>
+                            <a href="#"><i class="fab fa-pinterest"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JS Files -->
+    <script src="~/Scripts/vendor/jquery-1.12.4.min.js"></script>
+    <script src="~/Scripts/popper.min.js"></script>
+    <script src="~/Scripts/bootstrap.min.js"></script>
+    <script src="~/Scripts/jquery.slicknav.min.js"></script>
+    <script src="~/Scripts/owl.carousel.min.js"></script>
+    <script src="~/Scripts/slick.min.js"></script>
+    <script src="~/Scripts/wow.min.js"></script>
+    <script src="~/Scripts/animated.headline.js"></script>
+    <script src="~/Scripts/jquery.magnific-popup.js"></script>
+    <script src="~/Scripts/jquery.scrollUp.min.js"></script>
+    <script src="~/Scripts/jquery.nice-select.min.js"></script>
+    <script src="~/Scripts/jquery.sticky.js"></script>
+    <script src="~/Scripts/plugins.js"></script>
+    <script src="~/Scripts/main.js"></script>
+
+    @RenderSection("scripts", required: false)
+</body>
+</html>

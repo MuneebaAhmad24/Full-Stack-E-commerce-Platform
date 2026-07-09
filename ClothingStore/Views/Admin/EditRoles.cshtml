@@ -1,0 +1,42 @@
+﻿@model ClothingStore.Models.EditRolesViewModel
+@{
+    ViewBag.Title = "Edit User Roles";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<div style="background-color:white; padding:30px; border-radius:15px; max-width:650px; margin:50px auto; box-shadow:0 4px 10px rgba(0,0,0,0.1);">
+    <h2 style="color:#ff69b4; text-align:center; margin-bottom:25px;">Edit User Roles</h2>
+
+    @using (Html.BeginForm("EditRoles", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.UserId)
+
+        <div class="form-group" style="margin-bottom:20px;">
+            <label style="font-weight:bold; color:#555;">Email:</label>
+            <div style="padding:10px; background-color:#f9f9f9; border-radius:8px;">
+                @Html.DisplayFor(m => m.Email)
+            </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:25px;">
+            <label style="font-weight:bold; color:#555;">Select Roles:</label>
+            <select name="SelectedRoles" multiple="multiple"
+                    class="form-control"
+                    style="width:100%; border:2px solid #ff69b4; border-radius:8px; padding:10px;">
+                @foreach (var role in Model.AllRoles)
+                {
+                    <option value="@role" @(Model.SelectedRoles != null && Model.SelectedRoles.Contains(role) ? "selected" : "")>@role</option>
+                }
+            </select>
+            <small style="color:#888;">(Hold Ctrl or Cmd to select multiple roles)</small>
+        </div>
+
+        <div style="text-align:center; margin-top:30px;">
+            <input type="submit" value="Update Roles"
+                   style="background-color:#ff69b4; color:white; border:none; padding:10px 25px; border-radius:8px; font-weight:bold; cursor:pointer;" />
+            @Html.ActionLink("Cancel", "Index", "Admin", null,
+                new { @class = "btn", style = "margin-left:10px; background-color:#f0f0f0; color:#555; padding:10px 25px; border-radius:8px; text-decoration:none;" })
+        </div>
+    }
+</div>

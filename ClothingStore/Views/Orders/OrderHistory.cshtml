@@ -1,0 +1,120 @@
+﻿@model ClothingStore.Models.ViewModels.OrderHistoryViewModel
+@{
+    ViewBag.Title = "Order History - Clothing Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        color: #ff69b4;
+        text-align: center;
+        margin: 25px 0;
+        font-weight: 600;
+    }
+
+    .section {
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        max-width: 95%;
+    }
+
+    .order-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        background: #fff;
+        margin-bottom: 25px;
+        transition: transform 0.3s ease;
+    }
+
+        .order-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    .order-details {
+        padding: 15px;
+    }
+
+    .order-product {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .order-product img {
+            width: 60px;
+            height: 60px;
+            object-fit: contain;
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+
+    .no-orders {
+        text-align: center;
+        padding: 50px;
+        color: #666;
+        font-size: 18px;
+    }
+
+    .btn-cart {
+        background: linear-gradient(135deg, #ff80ab, #ff69b4);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+        .btn-cart:hover {
+            background: linear-gradient(135deg, #ff69b4, #ff4081);
+        }
+</style>
+
+<h2>Your Order History</h2>
+
+<div class="section">
+    @if (Model != null && Model.Orders != null && Model.Orders.Any())
+    {
+        foreach (var order in Model.Orders)
+        {
+            <div class="order-card">
+                <div class="order-details">
+                    <p><strong>Order ID:</strong> @order.OrderID</p>
+                    <p><strong>Date:</strong> @order.OrderDate.ToString("dd MMM yyyy")</p>
+                    <p><strong>Status:</strong> @order.Status</p>
+                    <p><strong>Total:</strong> $@order.TotalAmount.ToString("F2")</p>
+
+                    <h4>Items:</h4>
+                    @foreach (var detail in order.OrderDetails)
+                    {
+                        <div class="order-product">
+                            <img src="@Url.Content(detail.ImageUrl ?? "~/Content/img/categori/product1.jpeg")" alt="@detail.ProductName" />
+                            <span>@detail.ProductName x @detail.Quantity</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="no-orders">
+            <p>No pending orders to be confirmed.</p>
+            <a href="@Url.Action("Index", "Products")" class="btn-cart">Place New Order</a>
+        </div>
+    }
+</div>

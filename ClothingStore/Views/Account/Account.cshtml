@@ -1,0 +1,191 @@
+﻿@model ClothingStore.Models.CustomerDashboardViewModel
+@{
+    ViewBag.Title = "Customer Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        color: #ff69b4;
+        text-align: center;
+        margin: 25px 0;
+        font-weight: 600;
+    }
+
+    .section {
+        background-color: white;
+        border-radius: 15px;
+        padding: 20px;
+        margin: 20px auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        max-width: 95%;
+    }
+
+    .order-card, .product-card {
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        background: #fff;
+        margin-bottom: 25px;
+        transition: transform 0.3s ease;
+    }
+
+        .order-card:hover, .product-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+        }
+
+    .order-details, .product-caption {
+        padding: 15px;
+    }
+
+    .product-img img {
+        width: 100%;
+        height: auto; /* make height flexible */
+        max-height: 300px; /* optional: limit max height */
+        object-fit: contain; /* ensures full image is visible */
+        background-color: #f8f8f8; /* optional: placeholder background for empty areas */
+    }
+
+
+    .product-name {
+        font-size: 18px;
+        font-weight: 600;
+        color: #333;
+        margin: 10px 0;
+        text-decoration: none;
+    }
+
+    .price, .total-amount {
+        font-size: 16px;
+        font-weight: 700;
+        color: #ff69b4;
+        margin-bottom: 10px;
+    }
+
+    .btn-cart {
+        background: linear-gradient(135deg, #ff80ab, #ff69b4);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        display: inline-block;
+        transition: all 0.3s ease;
+    }
+
+        .btn-cart:hover {
+            background: linear-gradient(135deg, #ff69b4, #ff4081);
+        }
+
+    .order-product {
+        display: flex;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+        .order-product img {
+            width: 60px;
+            height: 60px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 10px;
+        }
+
+    .no-items {
+        text-align: center;
+        padding: 50px;
+        color: #666;
+        font-size: 18px;
+    }
+</style>
+
+<h2>Your Orders</h2>
+
+<div class="section">
+    @if (Model.Orders != null && Model.Orders.Any())
+    {
+        foreach (var order in Model.Orders)
+        {
+            <div class="order-card">
+                <div class="order-details">
+                    <p><strong>Order ID:</strong> @order.OrderID</p>
+                    <p><strong>Date:</strong> @order.OrderDate.ToString("dd MMM yyyy")</p>
+                    <p><strong>Status:</strong> @order.Status</p>
+                    <p class="total-amount"><strong>Total:</strong> $@order.TotalAmount.ToString("F2")</p>
+
+                    <h4>Items:</h4>
+                    @foreach (var detail in order.OrderDetails)
+                    {
+                        <div class="order-product">
+                            <img src="@Url.Content(detail.ImageUrl ?? "~/Content/img/categori/product1.jpeg")" alt="@detail.ProductName" />
+                            <span>@detail.ProductName x @detail.Quantity</span>
+                        </div>
+                    }
+                </div>
+            </div>
+        }
+    }
+    else
+    {
+        <div class="no-items">
+            <p>You have no orders yet.</p>
+        </div>
+    }
+</div>
+
+<h2>Our Products</h2>
+
+<div class="section">
+   
+    @if (Model.Products != null && Model.Products.Any())
+    {
+        <div class="row">
+            @foreach (var product in Model.Products)
+            {
+                <div class="col-md-4 col-sm-6">
+                    <div class="product-card">
+                        <div class="product-img position-relative">
+                            <img src="@Url.Content(product.ImageUrl ?? "~/Content/img/categori/product1.jpeg")" alt="@product.Name" />
+                            @if (DateTime.Now.Subtract(product.DateAdded).TotalDays <= 7)
+                            {
+                                <div class="new-badge">New</div>
+                            }
+                        </div>
+                        <div class="product-caption">
+                            <a href="@Url.Action("Details", "Products", new { id = product.ProductID })" class="product-name">
+                                @product.Name
+                            </a>
+                            <div class="price">$@product.Price.ToString("F2")</div>
+                            <a href="@Url.Action("AddToCart", "Cart", new { id = product.ProductID })" class="btn-cart">
+                                <i class="fas fa-shopping-cart"></i> Add to Cart
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            }
+        </div>
+
+        <div class="text-center mt-4">
+            <a href="@Url.Action("Index", "Products")" class="btn-cart">
+                View More Products
+            </a>
+        </div>
+    }
+
+    else
+    {
+        <div class="no-items">
+            <p>No products available.</p>
+            <a href="@Url.Action("Index", "Home")" class="btn-cart">Go to Home</a>
+        </div>
+    }
+</div>

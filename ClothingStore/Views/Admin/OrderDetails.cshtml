@@ -1,0 +1,111 @@
+﻿@model ClothingStore.Models.ViewModels.OrderViewModel
+@{
+    ViewBag.Title = "Order Details";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2 style="color:#ff69b4;">Order Details</h2>
+
+<div style="background-color:white; padding:20px; border-radius:10px; box-shadow:0 2px 8px rgba(0,0,0,0.1); max-width:900px; margin:auto;">
+
+    <h4 style="color:#333;">Order Information</h4>
+    <hr />
+
+    <dl class="row">
+        <dt class="col-sm-4">Order ID</dt>
+        <dd class="col-sm-8">@Model.OrderID</dd>
+
+        <dt class="col-sm-4">Order Date</dt>
+        <dd class="col-sm-8">@Model.OrderDate.ToString("dd MMM yyyy")</dd>
+
+        <dt class="col-sm-4">Total Amount</dt>
+        <dd class="col-sm-8">@Model.TotalAmount.ToString("C")</dd>
+
+        <dt class="col-sm-4">Status</dt>
+        <dd class="col-sm-8">@Model.Status</dd>
+
+        <dt class="col-sm-4">Shipping Address</dt>
+        <dd class="col-sm-8">@Model.ShippingAddress</dd>
+
+        <dt class="col-sm-4">Phone Number</dt>
+        <dd class="col-sm-8">@Model.PhoneNumber</dd>
+
+        <dt class="col-sm-4">Payment Method</dt>
+        <dd class="col-sm-8">@Model.PaymentMethod</dd>
+
+        <dt class="col-sm-4">Tracking Number</dt>
+        <dd class="col-sm-8">@Model.TrackingNumber</dd>
+    </dl>
+
+    <!-- Change Order Status Section -->
+    <hr />
+    <h4 style="color:#333;">Update Order Status</h4>
+
+    @using (Html.BeginForm("UpdateOrderStatus", "Admin", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        @Html.HiddenFor(m => m.OrderID)
+
+        <div class="form-group row mt-3">
+            <div class="col-md-8">
+                @Html.Label("Select New Status", htmlAttributes: new { @class = "control-label" })
+                @Html.DropDownList("NewStatus",
+                    new SelectList(new[] { "Pending", "Processing", "Shipped", "Delivered", "Cancelled" }, Model.Status),
+                    new { @class = "form-control" })
+            </div>
+            <div class="col-md-4" style="display:flex; align-items:end;">
+                <button type="submit" class="btn" style="background-color:#ff69b4; color:white; border:none; border-radius:6px;">
+                    Update Status
+                </button>
+            </div>
+        </div>
+    }
+
+    <hr />
+    <h4 style="color:#333;">Ordered Items</h4>
+
+    <table class="table table-bordered table-striped">
+        <thead style="background-color:#ff69b4; color:white;">
+            <tr>
+                <th>Product</th>
+                <th>Image</th>
+                <th>Quantity</th>
+                <th>Unit Price</th>
+                <th>Discount</th>
+                <th>Total</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model.OrderDetails)
+            {
+                <tr>
+                    <td>@item.ProductName</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@Url.Content(item.ImageUrl)" alt="@item.ProductName"
+                                 style="width:100px;height:auto;border-radius:10px;" />
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                    <td>@item.Quantity</td>
+                    <td>@item.UnitPrice.ToString("C")</td>
+                    <td>@(item.Discount.HasValue ? item.Discount.Value.ToString("C") : "-")</td>
+                    <td>@item.LineTotal.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div class="text-right mt-3">
+        <h4><strong>Total Amount:</strong> @Model.TotalAmount.ToString("C")</h4>
+    </div>
+
+    <div class="text-center mt-4">
+        <a href="@Url.Action("Dashboard", "Admin")" class="btn btn-secondary" style="margin-right:10px;">Back to Dashboard</a>
+    </div>
+
+</div>

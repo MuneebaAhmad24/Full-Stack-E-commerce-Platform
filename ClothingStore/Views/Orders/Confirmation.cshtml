@@ -1,0 +1,235 @@
+﻿@model ClothingStore.Models.ViewModels.OrderViewModel
+@{
+    ViewBag.Title = "Order Confirmation - Clothing Store";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2, .confirmation_tittle span {
+        color: #ff69b4;
+        font-weight: 600;
+    }
+
+    .section_padding {
+        padding: 50px 0;
+    }
+
+    .single_confirmation_details {
+        background: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin-bottom: 25px;
+    }
+
+    .order_details_iner {
+        background: #fff;
+        border-radius: 15px;
+        padding: 20px;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        margin-bottom: 25px;
+    }
+
+    table.table th, table.table td {
+        vertical-align: middle;
+    }
+
+    .btn_1 {
+        background: linear-gradient(135deg, #ff80ab, #ff69b4);
+        color: white;
+        border: none;
+        border-radius: 50px;
+        padding: 10px 25px;
+        font-size: 14px;
+        font-weight: 600;
+        cursor: pointer;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        margin: 5px;
+    }
+
+        .btn_1:hover {
+            background: linear-gradient(135deg, #ff69b4, #ff4081);
+            color: white;
+        }
+
+    .alert-success {
+        background-color: #ffebf5;
+        color: #ff69b4;
+        border: 1px solid #ff69b4;
+    }
+
+    .order-product img {
+        max-width: 50px;
+        max-height: 50px;
+        object-fit: contain;
+        border-radius: 5px;
+    }
+
+    .confirmation_actions {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+</style>
+
+<!-- slider Area Start-->
+<div class="slider-area ">
+    <div class="single-slider slider-height2 d-flex align-items-center" data-background="~/Content/img/hero/category.jpg">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Order Confirmation</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- slider Area End-->
+
+<section class="confirmation_part section_padding">
+    <div class="container">
+        @if (Model != null && Model.OrderID > 0)
+        {
+            if (TempData["SuccessMessage"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["SuccessMessage"]
+                    <button type="button" class="close" data-dismiss="alert" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+            }
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="confirmation_tittle text-center mb-4">
+                        <span>Thank you. Your order has been received.</span>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-lx-4">
+                    <div class="single_confirmation_details">
+                        <h4>Order Info</h4>
+                        <ul>
+                            <li><p>Order Number</p><span>: #@Model.OrderID</span></li>
+                            <li><p>Date</p><span>: @Model.OrderDate.ToString("MMM dd, yyyy")</span></li>
+                            <li><p>Total</p><span>: $@Model.TotalAmount.ToString("F2")</span></li>
+                            <li><p>Payment Method</p><span>: @Model.PaymentMethod</span></li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="col-lg-6 col-lx-4">
+                    <div class="single_confirmation_details">
+                        <h4>Shipping Address</h4>
+                        <ul>
+                            <li><p>Address</p><span>: @Model.ShippingAddress</span></li>
+                            <li><p>Phone</p><span>: @Model.PhoneNumber</span></li>
+                            <li><p>Tracking Number</p><span>: @Model.TrackingNumber</span></li>
+                            <li><p>Status</p><span>: @Model.Status</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-12">
+                    <div class="order_details_iner">
+                        <h3>Order Details</h3>
+                        <table class="table table-borderless">
+                            <thead>
+                                <tr>
+                                    <th colspan="2">Product</th>
+                                    <th>Quantity</th>
+                                    <th>Unit Price</th>
+                                    <th>Discount</th>
+                                    <th>Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var item in Model.OrderDetails)
+                                {
+                                    <tr>
+                                        <td colspan="2">
+                                            <span>@item.ProductName</span>
+                                            @if (!string.IsNullOrEmpty(item.ImageUrl))
+                                            {
+                                                <br />
+                                                <img src="@item.ImageUrl" alt="@item.ProductName" />
+                                            }
+                                        </td>
+                                        <td>x@item.Quantity</td>
+                                        <td>$@item.UnitPrice.ToString("F2")</td>
+                                        <td>
+                                            @if (item.Discount.HasValue && item.Discount > 0)
+                                            {
+                                                <span>$@item.Discount.Value.ToString("F2")</span>
+                                            }
+                                            else
+                                            {
+                                                <span>-</span>
+                                            }
+                                        </td>
+                                        <td>$@item.LineTotal.ToString("F2")</td>
+                                    </tr>
+                                }
+                                <tr>
+                                    <th colspan="5">Subtotal</th>
+                                    <th>$@Model.TotalAmount.ToString("F2")</th>
+                                </tr>
+                                <tr>
+                                    <th colspan="5">Shipping</th>
+                                    <th><span>Free Shipping</span></th>
+                                </tr>
+                            </tbody>
+                            <tfoot>
+                                <tr>
+                                    <th colspan="5">Total</th>
+                                    <th>$@Model.TotalAmount.ToString("F2")</th>
+                                </tr>
+                            </tfoot>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-12 text-center">
+                    <div class="confirmation_actions">
+                        <a href="@Url.Action("OrderHistory", "Orders")" class="btn_1">View Order History</a>
+                        <a href="@Url.Action("Index", "Products")" class="btn_1">Continue Shopping</a>
+                        @if (Model.Status == "Pending" || Model.Status == "Processing")
+                        {
+                            using (Html.BeginForm("CancelOrder", "Orders", FormMethod.Post, new { @class = "d-inline" }))
+                            {
+                                @Html.AntiForgeryToken()
+                                <input type="hidden" name="id" value="@Model.OrderID" />
+                                <button type="submit" class="btn_1" onclick="return confirm('Are you sure you want to cancel this order?')">Cancel Order</button>
+                            }
+                        }
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <!-- No pending orders fallback -->
+            <div class="row">
+                <div class="col-lg-12 text-center">
+                    <div class="confirmation_tittle">
+                        <span>No pending orders to be confirmed.</span>
+                    </div>
+                    <div class="mt-4">
+                        <a href="@Url.Action("Index", "Products")" class="btn_1">Place New Order</a>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>

@@ -1,0 +1,375 @@
+﻿@section Styles {
+    <style>
+        
+        body {
+            background-color: #fff; /* white base */
+            color: #333;
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            font-size: 14px;
+        }
+
+        /* Headings */
+        h1, h2, h4, h6 {
+            color: #ff3368; 
+        }
+
+        /* Hero Section */
+        .slider-area {
+            background-color: #fff0f5; /* soft pink */
+        }
+
+        .hero__caption span {
+            color: #ff3368;
+            font-weight: 600;
+        }
+
+        .hero__caption h1 {
+            font-weight: 700;
+            color: #ff3368;
+        }
+
+        .hero__btn .hero-btn {
+            background-color: #ff3368;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+            .hero__btn .hero-btn:hover {
+                background-color: #e6295d;
+            }
+        .shop-btn {
+            display: inline-block;
+            padding: 10px 28px;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 50px; 
+            background-color: #ff3368;
+            color: #fff;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+            .shop-btn:hover {
+                background-color: #e6295d;
+                color: #fff;
+                transform: translateY(-3px);
+                box-shadow: 0 6px 15px rgba(255, 51, 104, 0.3);
+            }
+
+        /* Latest Products */
+        .latest-product-area {
+            background-color: #fff5f8;
+            padding: 60px 0;
+        }
+
+        .section-tittle h2 {
+            font-size: 28px;
+            font-weight: 600;
+            color: #ff3368;
+        }
+
+        .single-product {
+            background-color: #fff;
+            border: 1px solid #f0e6f0;
+            border-radius: 10px;
+            overflow: hidden;
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+            .single-product:hover {
+                transform: translateY(-5px);
+                box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+            }
+
+        .product-img img {
+            width: 100%;
+            display: block;
+            border-bottom: 1px solid #f0e6f0;
+        }
+
+        .product-caption h4 a {
+            color: #333;
+            font-weight: 500;
+            text-decoration: none;
+        }
+        .product-caption .shop-btn {
+            padding: 6px 16px;
+            font-size: 13px;
+            border-radius: 20px;
+        }
+            .product-caption h4 a:hover {
+                color: #ff3368;
+            }
+
+        .price li {
+            color: #ff3368;
+            font-weight: 600;
+        }
+
+        .product-ratting i {
+            color: #ff3368;
+        }
+
+        /* Best Product & Collection Section */
+        .best-product-area, .best-collection-area {
+            background-color: #fff0f5;
+            padding: 60px 0;
+        }
+
+        .best-product-caption h2, .best-left-cap h2 {
+            color: #ff3368;
+        }
+
+        .best-product-caption a, .best-left-cap a, .black-btn, .shop1-btn {
+            background-color: #ff3368;
+            color: #fff;
+            padding: 8px 20px;
+            border-radius: 6px;
+            font-size: 14px;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+            .best-product-caption a:hover, .best-left-cap a:hover, .black-btn:hover, .shop1-btn:hover {
+                background-color: #e6295d;
+            }
+        .large-btn {
+            padding: 14px 35px;
+            font-size: 16px;
+            border-radius: 30px;
+            margin-top: 15px;
+        }
+
+        /* Shop Method Area */
+        .shop-method-area {
+            background-color: #fff5f8;
+            padding: 60px 0;
+        }
+
+        .single-method h6 {
+            color: #ff3368;
+            font-weight: 600;
+        }
+
+        /* Gallery */
+        .gallery-wrapper {
+            background-color: #fff;
+            padding: 60px 0;
+        }
+
+        .gallery-items img {
+            width: 100%;
+            border-radius: 10px;
+            transition: transform 0.2s ease;
+        }
+
+            .gallery-items img:hover {
+                transform: scale(1.05);
+            }
+
+        /* Adjust spacing for all sections */
+        .section-padding, .section-padding2, .padding-bottom, .lf-padding {
+            padding-top: 60px;
+            padding-bottom: 60px;
+        }
+    </style>
+}
+@using ClothingStore.Models.ViewModels
+@model dynamic
+@{
+    ViewBag.Title = "Home - Clothing Store";
+    var latestProducts = ViewBag.LatestProducts as List<ProductViewModel> ?? new List<ProductViewModel>();
+}
+
+<main>
+    <!-- Slider Area Start -->
+    <div class="slider-area">
+        <div class="slider-active">
+            <div class="single-slider slider-height" data-background="~/Content/img/hero/h1_hero.jpg">
+                <div class="container">
+                    <div class="row d-flex align-items-center justify-content-between">
+                        <div class="col-xl-6 col-lg-6 col-md-6 col-sm-6 d-none d-md-block">
+                            <div class="hero__img" data-animation="bounceIn" data-delay=".4s">
+                                <img src="~/Content/img/hero/hero_man.png" alt="">
+                            </div>
+                        </div>
+                        <div class="col-xl-5 col-lg-5 col-md-5 col-sm-8">
+                            <div class="hero__caption">
+                                <span data-animation="fadeInRight" data-delay=".4s" style="color:#ff69b4;">60% Discount</span>
+                                <h1 data-animation="fadeInRight" data-delay=".6s" style="color:#ff1493;">Winter <br> Collection</h1>
+                                <p data-animation="fadeInRight" data-delay=".8s" style="color:#ff69b4;">Best Cloth Collection By 2025!</p>
+                                <div class="hero__btn" data-animation="fadeInRight" data-delay="1s">
+                                    <a href="@Url.Action("Index","Products")" class="shop-btn">Shop Now</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Slider Area End -->
+    <!-- Latest Products Start -->
+    <section class="latest-product-area padding-bottom" style="background-color:#fff0f5;">
+        <div class="container">
+            <!-- Section Title -->
+            <div class="row justify-content-center mb-4">
+                <div class="col-auto text-center">
+                    <div class="section-tittle">
+                        <h2 style="color:#ff1493;">Latest Products</h2>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="row">
+                @foreach (var product in latestProducts.Take(6))
+                {
+                    <div class="col-xl-4 col-lg-4 col-md-6 mb-4">
+                        <div class="single-product p-3 border rounded shadow-sm text-center" style="background-color:white;">
+                            <div class="product-img">
+                                <img src="@Url.Content(product.ImageUrl ?? "~/Content/img/categori/product1.png")" alt="@product.Name" class="img-fluid" />
+                            </div>
+                            <div class="product-caption mt-3">
+
+                                <div class="product-ratting mb-2">
+                                    <i class="far fa-star" style="color:#ff69b4;"></i>
+                                    <i class="far fa-star" style="color:#ff69b4;"></i>
+                                    <i class="far fa-star" style="color:#ff69b4;"></i>
+                                    <i class="far fa-star low-star"></i>
+                                    <i class="far fa-star low-star"></i>
+                                </div>
+                                <h4>
+                                    <a href="@Url.Action("Details", "Products", new { id = product.ProductID })" class="text-dark">
+                                        @product.Name
+                                    </a>
+                                </h4>
+                                <div class="price mt-2">
+                                    <span class="fw-bold" style="color:#ff1493;">$@product.Price.ToString("F2")</span>
+                                </div>
+                                <div class="mt-2">
+                                    @if (User == null || !User.Identity.IsAuthenticated)
+                                    {
+                                        <a href="@Url.Action("Login","Account")" class="shop-btn">Shop Now</a>
+                                    }
+                                    else
+                                    {
+                                        <a href="@Url.Action("Details","Products", new { id = product.ProductID })" class="shop-btn">Shop Now</a>
+                                    }
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+    </section>
+    <!-- Latest Products End -->
+    <!-- Best Product Start -->
+    <div class="best-product-area lf-padding" style="background-color:#fff0f5;">
+        <div class="container">
+            <div class="row justify-content-center align-items-center">
+                <div class="col-xl-8 col-lg-8 text-center">
+                    <div class="best-product-caption">
+                        <h2 style="color:#ff1493;">Find The Best Product from Our Shop</h2>
+                        <p style="color:#ff69b4;">Designers who are interested in creating state-of-the-art fashion.</p>
+                        <a href="@Url.Action("Index", "Products")" class="shop-btn">Shop Now</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Best Product End -->
+    <!-- Best Collection Start -->
+    <div class="best-collection-area section-padding2" style="background-color:white;">
+        <div class="container">
+            <div class="row d-flex justify-content-between align-items-end">
+                <!-- Left content -->
+                <div class="col-xl-4 col-lg-4 col-md-6">
+                    <div class="best-left-cap">
+                        <h2 style="color:#ff1493;">Best Collection of This Month</h2>
+                        <p style="color:#ff69b4;">Designers who are interested in creating new collections.</p>
+                        <a href="@Url.Action("Index", "Products")" class="shop-btn">Shop Now</a>
+                    </div>
+                    <div class="best-left-img mb-30 d-none d-sm-block">
+                        <img src="~/Content/img/collection/collection1.png" alt="">
+                    </div>
+                </div>
+                <!-- Mid Img -->
+                <div class="col-xl-2 col-lg-2 d-none d-lg-block">
+                    <div class="best-mid-img mb-30">
+                        <img src="~/Content/img/collection/Woman.png" alt="">
+                    </div>
+                </div>
+                <!-- Right Caption -->
+                <div class="col-xl-4 col-lg-6 col-md-6">
+                    <div class="best-right-cap">
+                        <div class="best-single mb-30">
+                            <div class="single-cap"><h4 style="color:#ff1493;">Women Winter Jacket</h4></div>
+                            <div class="single-img"><img src="~/Content/img/collection/collection3.png" alt=""></div>
+                        </div>
+                        <div class="best-single mb-30">
+                            <div class="single-cap active"><h4 style="color:#ff1493;">Women Winter Jacket</h4></div>
+                            <div class="single-img"><img src="~/Content/img/collection/collection4.png" alt=""></div>
+                        </div>
+                        <div class="best-single mb-30">
+                            <div class="single-cap"><h4 style="color:#ff1493;">Women Winter Jacket</h4></div>
+                            <div class="single-img"><img src="~/Content/img/collection/collection5.png" alt=""></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Best Collection End -->
+    <!-- Shop Method Start -->
+    <div class="shop-method-area section-padding30" style="background-color:#fff0f5;">
+        <div class="container">
+            <div class="row d-flex justify-content-between">
+                <div class="col-xl-3 col-lg-3 col-md-6">
+                    <div class="single-method mb-40 text-center">
+                        <i class="ti-package" style="color:#ff1493; font-size:30px;"></i>
+                        <h6 style="color:#ff1493;">Free Shipping Method</h6>
+                        <p style="color:#ff69b4;">Delivery to your doorstep for free.</p>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-6">
+                    <div class="single-method mb-40 text-center">
+                        <i class="ti-unlock" style="color:#ff1493; font-size:30px;"></i>
+                        <h6 style="color:#ff1493;">Secure Payment System</h6>
+                        <p style="color:#ff69b4;">100% secure payment.</p>
+                    </div>
+                </div>
+                <div class="col-xl-3 col-lg-3 col-md-6">
+                    <div class="single-method mb-40 text-center">
+                        <i class="ti-reload" style="color:#ff1493; font-size:30px;"></i>
+                        <h6 style="color:#ff1493;">Easy Returns</h6>
+                        <p style="color:#ff69b4;">Hassle-free returns.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Shop Method End -->
+    <!-- Gallery Start -->
+    <div class="gallery-wrapper lf-padding" style="background-color:#fff0f5;">
+        <div class="gallery-area">
+            <div class="container-fluid">
+                <div class="row g-2">
+                    <div class="col-6 col-md-2 gallery-items"><img src="~/Content/img/gallery/women1.png" alt="" class="img-fluid"></div>
+                    <div class="col-6 col-md-2 gallery-items"><img src="~/Content/img/gallery/Women2.png" alt="" class="img-fluid"></div>
+                    <div class="col-6 col-md-2 gallery-items"><img src="~/Content/img/gallery/gallery3.jpg" alt="" class="img-fluid"></div>
+                    <div class="col-6 col-md-2 gallery-items"><img src="~/Content/img/gallery/gallery4.jpg" alt="" class="img-fluid"></div>
+                    <div class="col-6 col-md-2 gallery-items"><img src="~/Content/img/gallery/Women3.png" alt="" class="img-fluid"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Gallery End -->
+</main>
+

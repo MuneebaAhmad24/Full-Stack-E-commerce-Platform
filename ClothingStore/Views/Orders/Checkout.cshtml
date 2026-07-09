@@ -1,0 +1,318 @@
+﻿@model ClothingStore.Models.ViewModels.CheckoutViewModel
+@{
+    ViewBag.Title = "Checkout - Clothing Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2, h3, h4 {
+        color: #ff69b4;
+        font-weight: 700;
+    }
+
+    .slider-area .hero-cap h2 {
+        color: #ff69b4;
+        font-weight: 700;
+    }
+
+    .checkout_area {
+        padding: 60px 0;
+    }
+
+    .billing_details .form-control,
+    .billing_details select,
+    .billing_details textarea {
+        border-radius: 10px;
+        border: 1px solid #ddd;
+        padding: 10px 15px;
+        font-weight: 500;
+        margin-bottom: 20px;
+    }
+
+    .billing_details textarea {
+        resize: none;
+    }
+
+    .order_box {
+        background: #fff;
+        padding: 25px;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+    }
+
+    .order_box h2 {
+        font-size: 22px;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .order_box ul.list,
+    .order_box ul.list_2 {
+        list-style: none;
+        padding: 0;
+        margin: 0 0 15px 0;
+    }
+
+    .order_box ul.list li,
+    .order_box ul.list_2 li {
+        display: flex;
+        justify-content: space-between;
+        padding: 10px 0;
+        border-bottom: 1px solid #eee;
+        font-weight: 500;
+    }
+
+    .order_box ul.list li span.last,
+    .order_box ul.list_2 li span {
+        font-weight: 700;
+        color: #ff69b4;
+    }
+
+    .payment_item {
+        margin-bottom: 20px;
+    }
+
+    .radion_btn input[type="radio"] {
+        accent-color: #ff69b4;
+        margin-right: 10px;
+    }
+
+    .radion_btn label {
+        font-weight: 600;
+    }
+
+    .creat_account {
+        margin-top: 20px;
+    }
+
+    .creat_account input[type="checkbox"] {
+        accent-color: #ff69b4;
+        margin-right: 10px;
+    }
+
+    .btn_3, .btn_3:focus, .btn_3:active {
+        display: inline-block;
+        width: 100%;
+        padding: 12px;
+        font-weight: 600;
+        border-radius: 50px;
+        background: linear-gradient(135deg, #ff80ab, #ff69b4);
+        color: #fff;
+        border: none;
+        transition: all 0.3s ease;
+        text-align: center;
+        cursor: pointer;
+    }
+
+    .btn_3:hover {
+        background: linear-gradient(135deg, #ff69b4, #ff4081);
+        color: #fff;
+    }
+
+    /* Safe @@media query syntax for Razor */
+<text>
+    @@media (max-width: 991px) {
+        .billing_details .form-group {
+            width: 100%;
+            padding: 0;
+        }
+
+        .order_box {
+            margin-top: 30px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .checkout_area .row {
+            flex-direction: column;
+        }
+
+        .order_box, .billing_details {
+            width: 100%;
+            margin-bottom: 30px;
+        }
+    }
+</text>
+</style>
+
+
+<div class="slider-area">
+    <div class="single-slider slider-height2 d-flex align-items-center" style="background-image: url('@Url.Content("~/Content/img/hero/category.jpg")'); background-size: cover; background-position: center;">
+        <div class="container">
+            <div class="row">
+                <div class="col-xl-12">
+                    <div class="hero-cap text-center">
+                        <h2>Checkout</h2>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section class="checkout_area section_padding">
+    <div class="container">
+        @if (!User.Identity.IsAuthenticated)
+        {
+            <div class="returning_customer mb-4">
+                <div class="check_title">
+                    <h2>
+                        Returning Customer? <a href="@Url.Action("Login", "Account")">Click here to login</a>
+                    </h2>
+                </div>
+                <p>If you have shopped with us before, please enter your details in the boxes below. If you are a new customer, please proceed to the Billing & Shipping section.</p>
+            </div>
+        }
+
+        @using (Html.BeginForm("Checkout", "Orders", FormMethod.Post, new { @class = "billing_details", id = "checkout-form" }))
+        {
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <h3>Billing & Shipping Details</h3>
+                    @Html.ValidationSummary(true, "", new { @class = "text-danger" })
+
+                    <div class="row contact_form">
+                        <div class="col-md-6 form-group p_star">
+                            @Html.TextBoxFor(m => m.FirstName, new { @class = "form-control", placeholder = "First name" })
+                            @Html.ValidationMessageFor(m => m.FirstName, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6 form-group p_star">
+                            @Html.TextBoxFor(m => m.LastName, new { @class = "form-control", placeholder = "Last name" })
+                            @Html.ValidationMessageFor(m => m.LastName, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-6 form-group p_star">
+                            @Html.TextBoxFor(m => m.PhoneNumber, new { @class = "form-control", placeholder = "Phone number" })
+                            @Html.ValidationMessageFor(m => m.PhoneNumber, "", new { @class = "text-danger" })
+                        </div>
+                        <div class="col-md-6 form-group p_star">
+                            @Html.TextBoxFor(m => m.Email, new { @class = "form-control", placeholder = "Email Address" })
+                            @Html.ValidationMessageFor(m => m.Email, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-12 form-group p_star">
+                            <select class="country_select" disabled>
+                                <option value="Pakistan" selected>Pakistan</option>
+                            </select>
+                            <small class="text-muted">We currently only ship within Pakistan</small>
+                        </div>
+
+                        <div class="col-md-12 form-group p_star">
+                            @Html.TextAreaFor(m => m.ShippingAddress, new { @class = "form-control", rows = "3", placeholder = "Complete Shipping Address (House#, Street, Area, City)" })
+                            @Html.ValidationMessageFor(m => m.ShippingAddress, "", new { @class = "text-danger" })
+                        </div>
+
+                        <div class="col-md-12 form-group">
+                            @Html.TextAreaFor(m => m.OrderNotes, new { @class = "form-control", rows = "2", placeholder = "Order Notes (Optional)" })
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-4">
+                    <div class="order_box">
+                        <h2>Your Order</h2>
+                        <ul class="list">
+                            <li><a href="#">Product <span>Total</span></a></li>
+                            @if (Model.CartItems != null && Model.CartItems.Any())
+                            {
+                                foreach (var item in Model.CartItems)
+                                {
+                                    <li>
+                                        <a href="#">
+                                            @item.ProductName
+                                            <span class="middle">x @item.Quantity</span>
+                                            <span class="last">Rs.@(item.Quantity * item.Price).ToString("F2")</span>
+                                        </a>
+                                    </li>
+                                }
+                            }
+                            else
+                            {
+                                <li>No items in cart</li>
+                            }
+                        </ul>
+
+                        <ul class="list list_2">
+                            <li>
+                                <a href="#">Subtotal <span>Rs.@Model.Subtotal.ToString("F2")</span></a>
+                            </li>
+                            <li>
+                                <a href="#">Shipping <span>Free shipping</span></a>
+                            </li>
+                            <li>
+                                <a href="#">Total <span>Rs.@Model.TotalAmount.ToString("F2")</span></a>
+                            </li>
+                        </ul>
+
+                        <h4>Payment Method</h4>
+                        <div class="payment_item">
+                            <div class="radion_btn">
+                                @Html.RadioButtonFor(m => m.PaymentMethod, "CashOnDelivery", new { id = "cod", @checked = "checked" })
+                                <label for="cod">Cash on Delivery</label>
+                                <div class="check"></div>
+                            </div>
+                            <p>Pay when you receive your order.</p>
+                        </div>
+
+                        <div class="payment_item">
+                            <div class="radion_btn">
+                                @Html.RadioButtonFor(m => m.PaymentMethod, "BankTransfer", new { id = "bank" })
+                                <label for="bank">Bank Transfer</label>
+                                <div class="check"></div>
+                            </div>
+                            <p>Transfer amount to our bank account.</p>
+                        </div>
+
+                        <div class="creat_account mt-3">
+                            @Html.CheckBoxFor(m => m.AcceptTerms, new { id = "accept-terms" })
+                            <label for="accept-terms">I've read and accept the </label>
+                            <a href="#">terms & conditions*</a>
+                            @Html.ValidationMessageFor(m => m.AcceptTerms, "", new { @class = "text-danger" })
+                        </div>
+
+                        <button type="submit" class="btn_3 mt-3">Place Order</button>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</section>
+
+@section scripts {
+    <script>
+        $(document).ready(function () {
+            $('#checkout-form').validate({
+                rules: {
+                    FirstName: "required",
+                    LastName: "required",
+                    Email: { required: true, email: true },
+                    PhoneNumber: "required",
+                    ShippingAddress: "required",
+                    AcceptTerms: "required"
+                },
+                messages: {
+                    FirstName: "Please enter your first name",
+                    LastName: "Please enter your last name",
+                    Email: "Please enter a valid email address",
+                    PhoneNumber: "Please enter your phone number",
+                    ShippingAddress: "Please enter your complete shipping address",
+                    AcceptTerms: "You must accept the terms and conditions"
+                },
+                errorPlacement: function (error, element) {
+                    if (element.attr("name") == "AcceptTerms") {
+                        error.insertAfter(element.closest('.creat_account'));
+                    } else {
+                        error.insertAfter(element);
+                    }
+                }
+            });
+        });
+    </script>
+}

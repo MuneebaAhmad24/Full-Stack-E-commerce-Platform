@@ -1,0 +1,176 @@
+﻿@model ClothingStore.Models.ManagerDashboardViewModel
+@{
+    ViewBag.Title = "Manager Dashboard";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        color: #ff69b4;
+        font-weight: 600;
+        text-align: center;
+        margin: 20px 0;
+    }
+
+    .section {
+        background-color: white;
+        border-radius: 15px;
+        padding: 25px;
+        margin: 25px auto;
+        box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        max-width: 95%;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 15px;
+    }
+
+    th, td {
+        padding: 14px 12px;
+        text-align: center;
+        border-bottom: 1px solid #f0f0f0;
+        vertical-align: middle;
+    }
+
+    th {
+        background-color: #ff69b4;
+        color: white;
+        font-weight: 600;
+        font-size: 15px;
+    }
+
+    td {
+        font-size: 14px;
+        color: #333;
+    }
+
+    img {
+        border-radius: 8px;
+        object-fit: cover;
+    }
+
+    /* Button Styles */
+    .btn {
+        display: inline-block;
+        border-radius: 8px;
+        padding: 10px 20px;
+        font-size: 14px;
+        font-weight: 500;
+        border: none;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        margin: 3px;
+    }
+
+    .btn-edit {
+        background-color: #ff69b4;
+        color: white;
+    }
+
+        .btn-edit:hover {
+            background-color: #ff89c3;
+        }
+
+    .btn-details {
+        background-color: #ffe4ec;
+        color: #333;
+        border: 1px solid #ffb6c1;
+    }
+
+        .btn-details:hover {
+            background-color: #ffb6c1;
+            color: white;
+        }
+
+    /* Section Titles */
+    h4 {
+        color: #ff69b4;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+</style>
+
+
+<h2>Manager Dashboard</h2>
+
+<div class="section">
+    <h4 style="color:#ff69b4;">Product List</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Image</th>
+                <th>Name</th>
+                <th>Price</th>
+                <th>Stock</th>
+                <th>Available</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var product in Model.Products)
+            {
+                <tr>
+                    <td>
+                        @* Fixed image rendering: resolve virtual paths and avoid broken <img> when value is empty *@
+                        @if (!string.IsNullOrEmpty(product.ImageUrl))
+                        {
+                            <img src="@Url.Content(product.ImageUrl)" alt="Product" width="60" height="60" style="border-radius:8px; object-fit:cover;" />
+                        }
+                        else
+                        {
+                            <span>-</span>
+                        }
+                    </td>
+                    <td>@product.Name</td>
+                    <td>@product.Price.ToString("C")</td>
+                    <td>@product.StockQuantity</td>
+                    <td>@(product.IsAvailable ? "Yes" : "No")</td>
+                    <td>
+                        <a href="@Url.Action("EditProduct", "Manager", new { id = product.ProductID })" class="btn btn-edit">Edit</a>
+
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="section">
+    <h4 style="color:#ff69b4;">Orders Placed by Customers</h4>
+    <table>
+        <thead>
+            <tr>
+                <th>Order ID</th>
+                <th>Date</th>
+                <th>Total</th>
+                <th>Status</th>
+                <th>Shipping Address</th>
+                <th>Phone</th>
+                <th>Payment</th>
+                <th>Tracking #</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var order in Model.Orders)
+            {
+                <tr>
+                    <td>@order.OrderID</td>
+                    <td>@order.OrderDate.ToShortDateString()</td>
+                    <td>@order.TotalAmount.ToString("C")</td>
+                    <td>@order.Status</td>
+                    <td>@order.ShippingAddress</td>
+                    <td>@order.PhoneNumber</td>
+                    <td>@order.PaymentMethod</td>
+                    <td>@order.TrackingNumber</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>

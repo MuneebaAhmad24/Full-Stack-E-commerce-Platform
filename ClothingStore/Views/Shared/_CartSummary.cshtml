@@ -1,0 +1,48 @@
+﻿@model ClothingStore.Models.ViewModels.CartViewModel
+
+<div class="cart-summary">
+    @if (Model.Items.Any())
+    {
+        <div class="cart-items">
+            @foreach (var item in Model.Items.Take(3)) // Show first 3 items
+            {
+                <div class="cart-item d-flex align-items-center mb-2">
+                    <div class="cart-item-image mr-2">
+                        <img src="@Url.Content("~/Content/img/arrivel/" + (item.ImageUrl ?? "arrivel_1.png"))"
+                             alt="@item.ProductName"
+                             style="width: 40px; height: 40px; object-fit: cover;">
+                    </div>
+                    <div class="cart-item-details flex-grow-1">
+                        <div class="cart-item-name" style="font-size: 0.9rem;">@item.ProductName</div>
+                        <div class="cart-item-quantity" style="font-size: 0.8rem; color: #666;">
+                            @item.Quantity x $@item.Price.ToString("F2")
+                        </div>
+                    </div>
+                </div>
+            }
+            @if (Model.Items.Count > 3)
+            {
+                <div class="text-center" style="font-size: 0.8rem; color: #666;">
+                    + @(Model.Items.Count - 3) more items
+                </div>
+            }
+        </div>
+        <div class="cart-totals border-top pt-2 mt-2">
+            <div class="d-flex justify-content-between">
+                <strong>Total:</strong>
+                <strong>$@Model.TotalAmount.ToString("F2")</strong>
+            </div>
+        </div>
+        <div class="cart-actions mt-2">
+            <a href="@Url.Action("Index", "Cart")" class="btn btn-primary btn-sm btn-block">View Cart</a>
+            <a href="@Url.Action("Checkout", "Orders")" class="btn btn-success btn-sm btn-block mt-1">Checkout</a>
+        </div>
+    }
+    else
+    {
+        <div class="text-center py-3">
+            <i class="fas fa-shopping-cart fa-2x text-muted mb-2"></i>
+            <p class="text-muted mb-0">Your cart is empty</p>
+        </div>
+    }
+</div>

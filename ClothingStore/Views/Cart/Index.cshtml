@@ -1,0 +1,356 @@
+﻿@model ClothingStore.Models.ViewModels.CartViewModel
+@{
+    ViewBag.Title = "Shopping Cart - Clothing Store";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<style>
+    body {
+        background-color: #fff0f5;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    h2 {
+        color: #ff69b4;
+        text-align: center;
+        margin: 30px 0;
+        font-weight: 700;
+    }
+
+    .cart-container {
+        max-width: 95%;
+        margin: 0 auto;
+        padding: 20px 0;
+    }
+
+    .cart-table-wrapper {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+        overflow: hidden;
+        padding: 20px;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+    thead th {
+        background-color: #ff69b4;
+        color: white;
+        font-weight: 600;
+        text-transform: uppercase;
+        border: none;
+        padding: 15px 10px;
+    }
+
+    tbody tr {
+        background-color: #fff;
+        border-radius: 15px;
+        box-shadow: 0 3px 8px rgba(0,0,0,0.05);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        tbody tr:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(0,0,0,0.1);
+        }
+
+    tbody td {
+        padding: 15px 10px;
+        vertical-align: middle;
+    }
+
+    .product-info {
+        display: flex;
+        align-items: center;
+    }
+
+        .product-info img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-right: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .product-info p {
+            margin: 0;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .product-info small {
+            color: #888;
+        }
+
+    .quantity-control {
+        display: flex;
+        align-items: center;
+    }
+
+        .quantity-control button {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 32px;
+            height: 32px;
+            background: #f1f1f1;
+            cursor: pointer;
+            border-radius: 5px;
+            margin: 0 5px;
+            font-weight: 600;
+            border: none;
+            transition: all 0.3s ease;
+        }
+
+            .quantity-control button:hover {
+                background: #ff69b4;
+                color: #fff;
+            }
+
+    .quantity-input {
+        width: 50px;
+        text-align: center;
+        border: none;
+        background: #f8f9fa;
+        border-radius: 5px;
+        font-weight: 600;
+    }
+
+    .item-total {
+        font-weight: 700;
+        color: #ff69b4;
+        font-size: 16px;
+    }
+
+    .btn-pink, .btn-outline-pink {
+        border-radius: 50px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-pink {
+        background: linear-gradient(135deg, #ff80ab, #ff69b4);
+        color: #fff;
+        padding: 10px 25px;
+        border: none;
+    }
+
+        .btn-pink:hover {
+            background: linear-gradient(135deg, #ff69b4, #ff4081);
+            color: #fff;
+        }
+
+    .btn-outline-pink {
+        color: #ff69b4;
+        border: 2px solid #ff69b4;
+        padding: 8px 20px;
+    }
+
+        .btn-outline-pink:hover {
+            background: #ff69b4;
+            color: white;
+        }
+
+    .btn-outline-danger {
+        color: #ff69b4;
+        border: 2px solid #ff69b4;
+        background: transparent;
+        padding: 6px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        transition: all 0.3s ease;
+    }
+
+        .btn-outline-danger:hover {
+            background: #ff69b4;
+            color: white;
+        }
+
+    .shipping-box {
+        background: #f8f9fa;
+        border-radius: 10px;
+        padding: 15px;
+        margin-top: 5px;
+    }
+
+        .shipping-box ul {
+            list-style: none;
+            padding-left: 0;
+            margin-bottom: 0;
+        }
+
+            .shipping-box ul li {
+                margin-bottom: 10px;
+            }
+
+        .shipping-box input[type="radio"] {
+            margin-right: 10px;
+            accent-color: #ff69b4;
+        }
+
+    .total-row {
+        background: #f9f9f9;
+        font-weight: 700;
+        color: #333;
+        border-radius: 10px;
+    }
+
+    .cart-actions {
+        margin-top: 20px;
+        text-align: right;
+    }
+
+    .cart-empty {
+        text-align: center;
+        padding: 80px 20px;
+        color: #666;
+    }
+
+        .cart-empty h3 {
+            color: #ff69b4;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+</style>
+
+<div class="cart-container">
+    <h2>Your Shopping Cart</h2>
+
+    @if (Model.Items.Any())
+    {
+        <div class="cart-table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Product</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Total</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model.Items)
+                    {
+                        <tr>
+                            <td>
+                                <div class="product-info">
+                                    <img src="@Url.Content(item.ImageUrl ?? "~/Content/img/categori/product1.jpeg")" alt="@item.ProductName" />
+                                    <div>
+                                        <p>@item.ProductName</p>
+                                        @if (!string.IsNullOrEmpty(item.Description))
+                                        {
+                                            <small>@item.Description</small>
+                                        }
+                                    </div>
+                                </div>
+                            </td>
+                            <td style="vertical-align:middle;">Rs.@item.Price.ToString("F2")</td>
+                            <td>
+                                <div class="quantity-control">
+                                    <form method="post" action="@Url.Action("UpdateQuantity", "Cart")" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="cartItemId" value="@item.CartItemID" />
+                                        <input type="hidden" name="change" value="-1" />
+                                        <button type="submit">-</button>
+                                    </form>
+
+                                    <input class="quantity-input" type="text" value="@item.Quantity" readonly>
+
+                                    <form method="post" action="@Url.Action("UpdateQuantity", "Cart")" style="display:inline;">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="cartItemId" value="@item.CartItemID" />
+                                        <input type="hidden" name="change" value="1" />
+                                        <button type="submit">+</button>
+                                    </form>
+                                </div>
+                                <small class="text-muted">Max: @item.StockQuantity</small>
+                            </td>
+                            <td style="vertical-align:middle;">Rs.@item.Subtotal.ToString("F2")</td>
+                            <td>
+                                @using (Html.BeginForm("RemoveFromCart", "Cart", FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="cartItemId" value="@item.CartItemID" />
+                                    <button type="submit" class="btn-outline-danger" title="Remove">
+                                        <i class="fas fa-trash-alt"></i>
+                                    </button>
+                                }
+                            </td>
+                        </tr>
+                    }
+
+                    <!-- Add More Products + Clear Cart -->
+                    <tr>
+                        <td colspan="3">
+                            <a class="btn-outline-pink" href="@Url.Action("Index", "Products")">
+                                <i class="fas fa-plus"></i> Add More Products
+                            </a>
+                        </td>
+                        <td colspan="2" class="text-right">
+                            @using (Html.BeginForm("ClearCart", "Cart", FormMethod.Post))
+                            {
+                                @Html.AntiForgeryToken()
+                                <button type="submit" class="btn-pink" onclick="return confirm('Are you sure you want to clear your cart?')">
+                                    <i class="fas fa-trash-alt"></i> Clear Cart
+                                </button>
+                            }
+                        </td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <td colspan="3" class="text-right">Subtotal</td>
+                        <td colspan="2">Rs.@Model.TotalAmount.ToString("F2")</td>
+                    </tr>
+
+                    <tr>
+                        <td colspan="3" class="text-right font-weight-bold">Shipping</td>
+                        <td colspan="2">
+                            <div class="shipping-box">
+                                <ul>
+                                    <li>
+                                        <input type="radio" id="flatRate" name="shippingMethod" value="5" checked>
+                                        <label for="flatRate">Flat Rate: Rs.5.00</label>
+                                    </li>
+                                    <li>
+                                        <input type="radio" id="freeShipping" name="shippingMethod" value="0">
+                                        <label for="freeShipping">Free Shipping</label>
+                                    </li>
+                                    <li>
+                                        <input type="radio" id="express" name="shippingMethod" value="10">
+                                        <label for="express">Express: Rs.10.00</label>
+                                    </li>
+                                </ul>
+                            </div>
+                        </td>
+                    </tr>
+
+                    <tr class="total-row">
+                        <td colspan="3" class="text-right">Total</td>
+                        <td colspan="2" id="totalAmount">Rs.@Model.TotalAmount.ToString("F2")</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="cart-actions">
+                <a class="btn-outline-pink mr-2" href="@Url.Action("Index", "Products")">Continue Shopping</a>
+                <a class="btn-pink" href="@Url.Action("Checkout", "Orders")">Proceed to Checkout</a>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="cart-empty">
+            <h3>Your cart is empty</h3>
+            <p>Start shopping to add items to your cart.</p>
+            <a class="btn-pink" href="@Url.Action("Index", "Products")">Start Shopping</a>
+        </div>
+    }
+</div>
